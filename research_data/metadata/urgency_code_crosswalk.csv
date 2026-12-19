@@ -1,0 +1,4 @@
+﻿raster_code,table_2_code,urgency,area_mu_min_inclusive,area_mu_max_exclusive
+2,1,Low,0,50
+3,2,Moderate,50,100
+4,3,High,100,

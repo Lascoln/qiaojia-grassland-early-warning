@@ -1,0 +1,22 @@
+{
+  "crs": "EPSG:32648",
+  "width": 5646,
+  "height": 9836,
+  "affine_transform": [
+    10.0,
+    0.0,
+    288680.0,
+    0.0,
+    -10.0,
+    3034910.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "pixel_area_km2": 0.0001,
+  "study_pixels": 10390773,
+  "warning_eligible_pixels": 9145989,
+  "evaluation_pixels_reported": 8672120,
+  "proxy_labels_included": false,
+  "retrospective_evaluation_mask_included": false
+}
