@@ -1,0 +1,59 @@
+{
+  "model_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "minimum_valid_months": 3,
+  "registration": "WGS 84 / UTM zone 48N, EPSG:32648, 10 m",
+  "grassland_code_in_source": 30,
+  "partition": {
+    "k_min": 5,
+    "k_max": 15,
+    "criterion": "BIC",
+    "curve_group_weight": 0.7,
+    "ecological_group_weight": 0.3,
+    "fit_all_eligible_pixels": true,
+    "singleton_min_neighbor_agreement": 5,
+    "dem_breaks_m": [
+      2100,
+      2400
+    ],
+    "slope_breaks_deg": [
+      15,
+      25
+    ],
+    "fvc_breaks": [
+      0.2,
+      0.5,
+      0.8
+    ]
+  },
+  "aspect_encoding": "binary one-hot for 135 <= aspect < 315 degrees versus other aspects; both zero where slope < 2 degrees",
+  "random_seed_base": 20250815,
+  "xmeans": {
+    "k_min": 5,
+    "k_max": 15,
+    "stream_batch_rows": 65536,
+    "stream_initial_epochs": 4,
+    "stream_split_epochs": 3,
+    "stream_refinement_epochs": 2,
+    "silhouette_sample_rows": 5000
+  },
+  "fvc_endmembers": {
+    "soil": 0.5825081467628479,
+    "vegetation": 0.8810009956359863
+  }
+}
