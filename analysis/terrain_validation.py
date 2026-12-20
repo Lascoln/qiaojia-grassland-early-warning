@@ -95,7 +95,7 @@ def main():
         rows.append(row)
     with (OUT / "terrain_validation_metrics.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    summary = dict(status="PASS", method="zone-adaptive P5-P30 April-July",
+    summary = dict(status="PASS", method="spatiotemporal comparison; April-July persistence",
                    development_years=list(TRAIN), validation_year=2025,
                    yearly=yearly, rows=rows,
                    definitions={"development": "confusion matrices pooled across 2022-2024",

@@ -1,4 +1,4 @@
-﻿zone,month,total_zone_pixels,valid_climatology_pixels,max_ndvi_climatology_spatial_mean,spatial_std
+zone,month,total_zone_pixels,valid_climatology_pixels,max_ndvi_climatology_spatial_mean,spatial_std
 1,4,166527,166523,0.21363635456308713,0.08342054597779473
 1,5,166527,166527,0.21110557155755366,0.09278215166350963
 1,6,166527,166452,0.2193329776841768,0.1002076709198441

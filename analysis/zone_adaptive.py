@@ -119,13 +119,13 @@ def make_high(bits, support, zones, selected):
 
 
 def write_tif(vector, idx, path):
-    template = SOURCE / "Ren_Continuous_2025_10m.tif"
+    template = SOURCE / "grid_template_2025_10m.tif"
     with rasterio.open(template) as src:
         profile = src.profile.copy(); width, height = src.width, src.height
     profile.update(count=1, dtype="uint8", nodata=255, compress="deflate", tiled=True,
                    blockxsize=256, blockysize=256)
     with rasterio.open(path, "w", **profile) as dst:
-        dst.set_band_description(1, "REN_ZONE_ADAPTIVE_P5_P30_APR_JUL")
+        dst.set_band_description(1, "SPATIOTEMPORAL_WARNING_APR_JUL")
         dst.update_tags(codes="0=not_triggered_not_confirmed_healthy;2=warning;255=unavailable",
                         selection="training-only zone threshold; P5-P30 step5; area-max under precision constraints",
                         proxy_not_field_truth="true")
@@ -147,7 +147,7 @@ def urgency(pred_tif, out_tif):
     profile.update(count=1, dtype="uint8", nodata=255, compress="lzw", tiled=True,
                    blockxsize=256, blockysize=256)
     with rasterio.open(out_tif, "w", **profile) as dst:
-        dst.write(out, 1); dst.set_band_description(1, "ZONE_ADAPTIVE_RESTORATION_URGENCY")
+        dst.write(out, 1); dst.set_band_description(1, "RESTORATION_URGENCY")
         dst.update_tags(CODE_0="not triggered", CODE_2="low <50 mu", CODE_3="medium 50-<100 mu",
                         CODE_4="high >=100 mu", CODE_255="unavailable/outside", CONNECTIVITY="8-neighbour")
     rows = []
@@ -162,7 +162,7 @@ def urgency(pred_tif, out_tif):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     inputs = [SOURCE / "training_candidates.csv", CACHE / "static.npz", CACHE / "class_2021.npy",
-              SOURCE / "Ren_Continuous_2025_10m.tif"]
+              SOURCE / "grid_template_2025_10m.tif"]
     inputs += [SOURCE / f"candidate_bits_{y}.npy" for y in YEARS]
     inputs += [SOURCE / f"support_{y}.npy" for y in YEARS]
     inputs += [CACHE / f"proxy_{y}.npy" for y in TRAIN]
@@ -198,7 +198,7 @@ def main():
         vectors[year] = vector
         if year in TRAIN:
             y = np.load(CACHE / f"proxy_{year}.npy", mmap_mode="r"); m = metric(y, high, support & (y != 255))
-            train_rows.append(dict(year=year, method="ZONE_ADAPTIVE", **m, coverage=m["n"] / len(idx),
+            train_rows.append(dict(year=year, method="spatiotemporal_comparison", **m, coverage=m["n"] / len(idx),
                                    warning_area_km2=float(high.sum() / 10000)))
     freeze_items = [OUT / "SELECTED_RULES.json"]
     freeze_hashes = {str(p): sha256(p) for p in freeze_items}
@@ -210,7 +210,7 @@ def main():
     proxy_2025 = CACHE / "proxy_2025.npy"; hashes[str(proxy_2025)] = sha256(proxy_2025)
     y25 = np.load(proxy_2025, mmap_mode="r"); support25 = np.load(SOURCE / "support_2025.npy", mmap_mode="r")
     high25 = vectors[2025] == 2; m25 = metric(y25, high25, support25 & (y25 != 255))
-    result25 = dict(year=2025, method="ZONE_ADAPTIVE", **m25, coverage=m25["n"] / len(idx),
+    result25 = dict(year=2025, method="spatiotemporal_comparison", **m25, coverage=m25["n"] / len(idx),
                     evaluated_warning_area_km2=(m25["tp"] + m25["fp"]) / 10000,
                     full_warning_area_km2=float(high25.sum() / 10000), warning_pixels=int(high25.sum()))
     write_csv(OUT / "training_metrics.csv", train_rows)
@@ -232,12 +232,12 @@ def main():
                            coverage=ratio(m["n"], int(np.count_nonzero(zones == z))),
                            warning_area_km2=(m["tp"] + m["fp"]) / 10000))
     write_csv(OUT / "stratified_2025.csv", strata)
-    pred_tif = OUT / "Ren_ZoneAdaptive_P5_P30_2025_10m.tif"; write_tif(vectors[2025], idx, pred_tif)
-    urgency_rows = urgency(pred_tif, OUT / "Ren_ZoneAdaptive_P5_P30_2025_Urgency_10m.tif")
+    pred_tif = OUT / "warning_2025.tif"; write_tif(vectors[2025], idx, pred_tif)
+    urgency_rows = urgency(pred_tif, OUT / "restoration_urgency_2025.tif")
     write_csv(OUT / "urgency_2025.csv", urgency_rows)
 
     pooled_tp = sum(r["tp"] for r in train_rows); pooled_fp = sum(r["fp"] for r in train_rows)
-    summary = dict(status="PASS", method="zone-adaptive P5-P30, step5, April-July AND",
+    summary = dict(status="PASS", method="spatiotemporal comparison; zone-specific percentiles; April-July persistence",
                    selected_thresholds={str(k): f"P{v}" for k, v in selected.items()},
                    training_pooled_precision=ratio(pooled_tp, pooled_tp + pooled_fp),
                    training_year_precision={str(r["year"]): r["precision"] for r in train_rows},
@@ -254,7 +254,7 @@ def main():
     save_json(OUT / "QA.json", dict(status="PASS", sources_unchanged=True, selection_training_only=True,
               prediction_frozen_before_2025_label=True, exact_raster_recount=True, all_native_pixels=True,
               no_sampling=True, no_rf=True, zones=15, q_range=[5, 30], q_step=5, months=[4, 5, 6, 7]))
-    lines = ["# 分区自适应P5—P30实验", "", "各分区仅用2022—2024年选择阈值；2025不参与选参。",
+    lines = ["# 时空比较预警结果", "", "各分区仅用2022—2024年选择阈值；2025不参与选参。",
              f"训练期合并Precision约束目标：{target:.0%}；各训练年Precision下限：{ANNUAL_FLOOR:.0%}。",
              "目标是在上述约束下最大化预警面积。", "",
              "| 2025方法 | Precision | Recall | F1 | Balanced Accuracy | MCC | 全图预警面积km² |",
@@ -262,7 +262,7 @@ def main():
     for r in comparison:
         lines.append(f"| {r['method']} | {r['precision']:.2%} | {r['recall']:.2%} | {r['f1']:.2%} | {r['balanced_accuracy']:.2%} | {r['mcc']:.4f} | {r['full_warning_area_km2']:.4f} |")
     lines += ["", "2025属于回溯代理标签评价，不是新的独立盲测；未触发预警不代表确认健康。"]
-    (OUT / "实验总结.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / "results_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

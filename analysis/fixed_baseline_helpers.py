@@ -1,4 +1,4 @@
-"""Helpers used by the archived fixed historical threshold baseline."""
+"""Fixed historical baseline threshold and prediction routines."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import numpy as np
 PACKAGE = Path(__file__).resolve().parents[1]
 OUT = PACKAGE / "run_output" / "fixed_baseline"
 CACHE = PACKAGE / "inputs" / "cache"
-SIU_OUT = PACKAGE / "inputs" / "candidates"
+CANDIDATE_DIR = PACKAGE / "inputs" / "candidates"
 BASE_YEARS = (2019, 2020, 2021)
 EVAL_YEARS = (2022, 2023, 2024, 2025)
 MONTHS = (4, 5, 6, 7)
@@ -100,8 +100,8 @@ def materialize(classes: np.ndarray, rules: dict[int, dict], thresholds: list[di
     zone_ids = {z: np.flatnonzero(classes == z) for z in range(1, 16)}
     products = {}
     for year in EVAL_YEARS:
-        support = np.load(SIU_OUT / f"support_{year}.npy", mmap_mode="r")
-        pred_path = OUT / f"prediction_no_hv_{year}.npy"
+        support = np.load(CANDIDATE_DIR / f"support_{year}.npy", mmap_mode="r")
+        pred_path = OUT / f"prediction_fixed_baseline_{year}.npy"
         pred = np.lib.format.open_memmap(pred_path, mode="w+", dtype=np.uint8, shape=(len(classes),))
         pred[:] = 255
         pred[support] = 0

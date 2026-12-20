@@ -1,4 +1,4 @@
-﻿elevation_lower_m,elevation_upper_m,grass_pixels,grass_area_km2,low_pixels,low_area_km2,low_percent_of_bin_grass,moderate_pixels,moderate_area_km2,moderate_percent_of_bin_grass,high_pixels,high_area_km2,high_percent_of_bin_grass
+elevation_lower_m,elevation_upper_m,grass_pixels,grass_area_km2,low_pixels,low_area_km2,low_percent_of_bin_grass,moderate_pixels,moderate_area_km2,moderate_percent_of_bin_grass,high_pixels,high_area_km2,high_percent_of_bin_grass
 400.0,600.0,2640,0.264,34,0.0034000000000000002,1.2878787878787878,0,0.0,0.0,0,0.0,0.0
 600.0,800.0,113339,11.3339,6206,0.6206,5.4756085725125505,1154,0.1154,1.0181843848984022,1434,0.1434,1.2652308561042536
 800.0,1000.0,489318,48.9318,20658,2.0658000000000003,4.221794415901316,1212,0.1212,0.24769168516179663,2364,0.2364,0.4831214057116231

@@ -1,4 +1,4 @@
-﻿zone,selected_threshold,q,months,training_tp,training_fp,training_warning_pixels,training_pooled_precision,zone_grass_pixels,zone_grass_percent
+zone,selected_threshold,q,months,training_tp,training_fp,training_warning_pixels,training_pooled_precision,zone_grass_pixels,zone_grass_percent
 1,P30,30,4-5-6-7,28698,572,29270,0.9804578066279467,166527,1.602643037240829
 2,P15,15,4-5-6-7,12778,3554,16332,0.7823903992162625,854150,8.220273891076246
 3,P5,5,4-5-6-7,1736,730,2466,0.7039740470397404,295035,2.8393941432461283

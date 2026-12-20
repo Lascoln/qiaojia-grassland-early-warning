@@ -1,4 +1,4 @@
-"""Feature definitions and singleton cleanup from the archived zone builder."""
+"""Homogeneous growth-zone features and isolated-pixel processing."""
 
 from __future__ import annotations
 

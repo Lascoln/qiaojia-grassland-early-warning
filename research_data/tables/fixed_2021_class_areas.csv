@@ -1,4 +1,4 @@
-﻿class_id,class_label,pixels,area_km2,percent_siu_grass,original_2021_assigned_pixels,display_color
+class_id,class_label,pixels,area_km2,percent_study_grassland,original_2021_assigned_pixels,display_color
 1,1,166527,16.6527,1.602643037240829,167187,#4477AA
 2,2,854150,85.415,8.220273891076246,855699,#EEBB55
 3,3,295035,29.503500000000003,2.8393941432461283,295325,#228877
