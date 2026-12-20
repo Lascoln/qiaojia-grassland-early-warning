@@ -1,3 +1,4 @@
+# Preserve binary data and normalize text line endings.
 *.tif binary
 *.png binary
 *.pdf binary

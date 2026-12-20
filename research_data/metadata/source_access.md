@@ -1,6 +1,6 @@
 # Input sources
 
-Sentinel-2 Level-2A imagery is publicly accessible through Google Earth Engine: COPERNICUS/S2_SR_HARMONIZED, https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED . The source imagery is not duplicated in this supplement.
+Sentinel-2 Level-2A imagery is publicly accessible through Google Earth Engine: COPERNICUS/S2_SR_HARMONIZED, https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED . The source imagery is not duplicated in this repository.
 
 The study also used a 2020 Qiaojia County grassland map produced using the method of Yuan et al. (2022) and a commercially acquired 15 m DEM. The original ancillary datasets are not included. No claim about their redistribution permissions is made by this release.
 

@@ -6,3 +6,4 @@ inputs/
 .DS_Store
 Thumbs.db
 ~$*
+local_only/

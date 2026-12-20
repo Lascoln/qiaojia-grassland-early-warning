@@ -1,38 +1,29 @@
 # Qiaojia grassland degradation early warning
 
-Selected research materials accompanying **A Remote Sensing Method for Early Warning of Grassland Degradation Before Peak Growth in Mountainous Southern China**.
+Supporting data and code for **A Remote Sensing Method for Early Warning of Grassland Degradation Before Peak Growth in Mountainous Southern China**.
 
-Start with the [manuscript-to-material index](docs/MANUSCRIPT_INDEX.md) or its [CSV version](docs/manuscript_index.csv). [中文说明](README_ZH.md).
+[Article index](docs/MANUSCRIPT_INDEX.md) · [Data dictionary](research_data/metadata/data_dictionary.md) · [中文说明](README_ZH.md)
 
-## Repository map
+## Contents
 
-| Folder | Contents |
+| Directory | Contents |
 |---|---|
-| [analysis/](analysis/) | Selected feature, clustering, reference-rule, threshold-selection and fixed historical-threshold comparison routines |
-| [parameters/](parameters/) | Fixed partition settings and selected zone-specific percentile rules |
-| [research_data/spatial/](research_data/spatial/) | Final 2021 zones and 2025 warning, urgency, fixed-threshold comparison and analysis-domain rasters |
-| [research_data/tables/](research_data/tables/) | Development/evaluation counts, zone areas and patch inventory |
-| [research_data/figure_data/](research_data/figure_data/) | Growth-curve, elevation-band and zone summaries |
-| [research_data/metadata/](research_data/metadata/) | Grid, data dictionary, source access and file provenance |
-| [figures/](figures/) | Main figures and supplementary Figures S1–S2 |
-| [docs/](docs/) | Article correspondence and package inventory |
+| [analysis/](analysis/) | Growth-zone features, clustering, warning rules and method comparison |
+| [parameters/](parameters/) | Partition settings and selected percentile levels |
+| [research_data/](research_data/) | Six spatial products, result tables, figure source tables and metadata |
+| [figures/](figures/) | Figures 1–6 and supplementary Figures S1–S2 |
+| [docs/](docs/) | Manuscript index, figure captions, article identification and file checksums |
 
-## Study periods
+## Method and results
 
-2019–2021 supplies the initial reference; 2022–2024 is the rule-development period. Target-year April–July data produces the 2025 warnings. August–September FVC supplies the retrospective evaluation using satellite-derived degradation reference data. Fixed 2021 zones assign percentile levels and support reporting; annual historical zonings define the reference peer groups.
+The initial reference period is 2019–2021, rule development uses 2022–2024, and the target year is 2025. April–July NDVI produces the warnings; August–September FVC provides the satellite-derived degradation reference for retrospective evaluation. Annual historical zones define reference peer groups. Fixed 2021 zones assign percentile levels and summarize results.
 
-The included comparison counts yield 90.41% precision and 12.55% recall over the valid 2025 evaluation domain. Full warning area is 13.3910 km². See [Table 5 source](research_data/tables/method_comparison_2025.csv) and the [data dictionary](research_data/metadata/data_dictionary.md) for fields, units and raster codes.
+The 2025 results give **90.41% precision**, **12.55% recall**, and **13.3910 km²** of warning area. See [method_comparison_2025.csv](research_data/tables/method_comparison_2025.csv) for the evaluation counts.
 
-## Check the included aggregates
+## Verify the result tables
 
 ```bash
 python research_data/code/verify_results.py
 ```
 
-This check uses the included CSV files. Analysis routines requiring monthly inputs or candidate caches use the documented `inputs/` directories; those large inputs are not included in this selected package. Input access is described in [source_access.md](research_data/metadata/source_access.md).
-
-See [FILE_INVENTORY.csv](docs/FILE_INVENTORY.csv) for file sizes and SHA-256 checksums. Numerical values are retained from the prepared supplementary package. Internal identifiers have been normalized to manuscript terminology; source identifiers and checksums are recorded in the provenance tables. This repository is being assembled privately; public access and reuse terms will be set by the authors.
-
-## Manuscript version and terminology
-
-This material index corresponds to the English manuscript identified in [manuscript_version.json](docs/manuscript_version.json). Captions are in [FIGURE_CAPTIONS.md](docs/FIGURE_CAPTIONS.md). See [TERMINOLOGY.md](docs/TERMINOLOGY.md) for the correspondence between manuscript terms and retained filenames, and [MATERIAL_SCOPE.md](docs/MATERIAL_SCOPE.md) for included and omitted material.
+The check requires Python 3 and the standard library. Dependencies for the analysis routines are listed in `requirements.txt`. See [material scope](docs/MATERIAL_SCOPE.md) for available inputs and remaining omissions, [input sources](research_data/metadata/source_access.md) for data access, and [file inventory](docs/FILE_INVENTORY.csv) for SHA-256 checksums.

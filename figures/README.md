@@ -1,5 +1,5 @@
 # Figures
 
-`main/Figure_01.png` through `main/Figure_06.png` correspond to Figures 1–6 of the current English submission. Full captions are indexed in `../docs/paper_reference.json`.
+`main/Figure_01.png` through `main/Figure_06.png` correspond to Figures 1–6. Captions are in [FIGURE_CAPTIONS.md](../docs/FIGURE_CAPTIONS.md).
 
-`supplementary/Figures_S1_S2.pdf` contains input examples (S1) and the spatial distribution of the fixed 2021 zones (S2). Curve and elevation source tables are in `../research_data/figure_data/`; geospatial products are in `../research_data/spatial/`.
+`supplementary/Figures_S1_S2.pdf` contains the input-data examples and fixed 2021 zone map. Figure source tables are in `../research_data/figure_data/`; spatial products are in `../research_data/spatial/`.

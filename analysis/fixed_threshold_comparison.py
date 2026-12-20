@@ -8,11 +8,11 @@ from pathlib import Path
 import numpy as np
 
 
-import fixed_baseline_helpers as common
+import fixed_threshold_rules as common
 
 PACKAGE = Path(__file__).resolve().parents[1]
-OUT = PACKAGE / "run_output" / "fixed_baseline"
-SPATIOTEMPORAL_OUTPUT = PACKAGE / "run_output" / "zone_adaptive"
+OUT = PACKAGE / "run_output" / "fixed_threshold_comparison"
+SPATIOTEMPORAL_OUTPUT = PACKAGE / "run_output" / "spatiotemporal_warning"
 CANDIDATE_DIR = PACKAGE / "inputs" / "candidates"
 
 
@@ -70,7 +70,7 @@ def main() -> None:
         row = common.score(y, pred, mask)
         row.update({
             "year": year,
-            "method": "fixed_historical_baseline",
+            "method": "fixed_historical_threshold",
             "coverage": row["n"] / len(classes),
             "warning_pixels_all": int(np.count_nonzero(pred == 2)),
             "warning_area_km2_all": int(np.count_nonzero(pred == 2)) * common.PIXEL_AREA_KM2,
@@ -84,7 +84,7 @@ def main() -> None:
     baseline = next(r for r in metrics if r["year"] == 2025)
     comparison = {
         "spatiotemporal_comparison_2025": {k: float(v) if k not in {"method"} and v != "" else v for k, v in full.items()},
-        "fixed_historical_baseline_2025": baseline,
+        "fixed_historical_threshold_2025": baseline,
         "precision_difference_spatiotemporal_minus_baseline": float(full["precision"]) - baseline["precision"],
         "recall_difference_spatiotemporal_minus_baseline": float(full["recall"]) - baseline["recall"],
         "fp_difference_spatiotemporal_minus_baseline": int(float(full["fp"])) - baseline["fp"],

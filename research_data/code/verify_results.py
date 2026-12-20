@@ -21,4 +21,4 @@ patches=read('warning_patch_inventory_2025.csv')
 assert len(patches)==23779
 assert sum(int(r['pixels']) for r in patches)==133910
 assert sum(int(r['pixels']) for r in read('urgency_2025.csv'))==133910
-print('Included aggregate checks passed. Pixel-level proxy validation remains unavailable.')
+print('Aggregate checks passed.')

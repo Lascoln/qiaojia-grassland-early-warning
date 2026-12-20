@@ -11,7 +11,7 @@ import numpy as np
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
-OUT = PACKAGE / "run_output" / "fixed_baseline"
+OUT = PACKAGE / "run_output" / "fixed_threshold_comparison"
 CACHE = PACKAGE / "inputs" / "cache"
 CANDIDATE_DIR = PACKAGE / "inputs" / "candidates"
 BASE_YEARS = (2019, 2020, 2021)
@@ -101,7 +101,7 @@ def materialize(classes: np.ndarray, rules: dict[int, dict], thresholds: list[di
     products = {}
     for year in EVAL_YEARS:
         support = np.load(CANDIDATE_DIR / f"support_{year}.npy", mmap_mode="r")
-        pred_path = OUT / f"prediction_fixed_baseline_{year}.npy"
+        pred_path = OUT / f"prediction_fixed_threshold_comparison_{year}.npy"
         pred = np.lib.format.open_memmap(pred_path, mode="w+", dtype=np.uint8, shape=(len(classes),))
         pred[:] = 255
         pred[support] = 0

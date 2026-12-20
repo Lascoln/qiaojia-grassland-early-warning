@@ -17,7 +17,7 @@ from scipy import ndimage
 from scipy.optimize import Bounds, LinearConstraint, milp
 
 PACKAGE = Path(__file__).resolve().parents[1]
-OUT = PACKAGE / "run_output" / "zone_adaptive"
+OUT = PACKAGE / "run_output" / "spatiotemporal_warning"
 SOURCE = PACKAGE / "inputs" / "candidates"
 CACHE = PACKAGE / "inputs" / "cache"
 TRAIN = (2022, 2023, 2024)

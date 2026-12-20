@@ -2,9 +2,9 @@ manuscript_location,topic,repository_files,description
 Section 2.2,Input data and analysis grid,research_data/metadata/source_access.md; research_data/metadata/grid.json,Source links and grid metadata
 Section 2.3.1; Table 1,Homogeneous growth zones and ecological criteria,analysis/partition_features.py; analysis/streaming_xmeans.py; parameters/partition.json,"Feature definitions, clustering routines, thresholds and fixed FVC endmembers"
 Section 2.3.2,Conditions for valid historical references and same-month comparison,analysis/reference_rules.py,Selected implementation
-Section 2.3.3,Zone-specific percentile selection,analysis/zone_adaptive.py; parameters/selected_rules.json; research_data/tables/selected_zone_thresholds.csv; research_data/tables/training_metrics.csv,Selected rules and development counts
+Section 2.3.3,Zone-specific percentile selection,analysis/spatiotemporal_warning.py; parameters/selected_rules.json; research_data/tables/selected_zone_thresholds.csv; research_data/tables/training_metrics.csv,Selected rules and development counts
 Section 2.3.4; Table 2,Eight-neighbour patches and restoration urgency,research_data/tables/warning_patch_inventory_2025.csv; research_data/metadata/urgency_code_crosswalk.csv,Patch inventory and table/raster code correspondence
-Section 2.3.5,"Precision, recall and fixed historical-threshold comparison",research_data/code/verify_results.py; analysis/fixed_baseline.py; analysis/fixed_baseline_helpers.py; analysis/terrain_validation.py,Arithmetic check and selected analysis routines
+Section 2.3.5,"Precision, recall and fixed historical-threshold comparison",research_data/code/verify_results.py; analysis/fixed_threshold_comparison.py; analysis/fixed_threshold_rules.py; analysis/terrain_validation.py,Arithmetic check and selected analysis routines
 Figure 1,Study elevation and grassland domain,figures/main/Figure_01.png; research_data/spatial/study_grass_domain.tif,Figure and analysis-domain raster; source DEM is not redistributed
 Figure 2,General methodological framework,figures/main/Figure_02.png,Schematic figure
 Figure 3,Qiaojia technical framework,figures/main/Figure_03.png; parameters/partition.json; parameters/selected_rules.json,Schematic workflow and settings
@@ -16,5 +16,5 @@ Figure 5; Section 3.3,Warning distribution and restoration urgency,figures/main/
 Figure 6,Elevation distribution and within-band warning share,figures/main/Figure_06.png; research_data/figure_data/figure_6_elevation_200m_bins_2025.csv; research_data/figure_data/elevation_distribution_summary_2025.csv,200 m bands and grassland denominators
 Figure S1,Input examples,figures/supplementary/Figures_S1_S2.pdf,First supplementary page
 Figure S2,Spatial distribution of fixed 2021 zones,figures/supplementary/Figures_S1_S2.pdf; research_data/spatial/fixed_2021_reporting_zones.tif; research_data/tables/fixed_2021_class_areas.csv,"Second supplementary page, verified final category raster, and all-zone areas"
-Section 3.2,Fixed historical-threshold comparison raster and thresholds,research_data/spatial/fixed_historical_baseline_2025.tif; research_data/parameters/fixed_climatology_thresholds.csv,Retained fixed historical-threshold comparison
+Section 3.2,Fixed historical-threshold comparison raster and thresholds,research_data/spatial/fixed_threshold_warning_2025.tif; research_data/parameters/fixed_climatology_thresholds.csv,Retained fixed historical-threshold comparison
 Sections 2.3.5 and 3.2,Warning eligibility and evaluation coverage,research_data/spatial/warning_eligibility_2025.tif; research_data/figure_data/zone_area_and_evaluation_2025.csv,Warning eligibility differs from the retrospective evaluation mask

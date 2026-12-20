@@ -1,9 +1,11 @@
-# Included research materials
+# Material scope
 
-This selected release contains analysis routines, fixed settings and selected percentiles, six derived spatial products, aggregate performance counts, patch inventories, curve and elevation summaries, six main figures, and supplementary Figures S1–S2. The manuscript-to-material index gives the corresponding sections and tables.
+## Included
 
-Source imagery is available through Google Earth Engine as described in `research_data/metadata/source_access.md`. Monthly pixel arrays, candidate caches, pixel-level retrospective reference data, the retrospective evaluation mask, original ancillary inputs and internal review files are not included. The warning eligibility raster is not the retrospective evaluation mask.
+Analysis code, partition and percentile settings, six derived spatial products, evaluation counts, zone and patch summaries, growth-curve and elevation source tables, Figures 1–6, and supplementary Figures S1–S2. The [manuscript index](MANUSCRIPT_INDEX.md) identifies the corresponding sections and tables.
 
-The complete cross-tabulation underlying Table 3 has not been recovered. The final production cloud-processing script has not been established from the retained records; candidate preprocessing scripts are not presented as the confirmed production chain. This release supplies neither reconstructed Table 3 data nor a guessed cloud setting.
+## Not included
 
-Repository access remains private until the authors choose the sharing arrangement. No new redistribution licence is granted for ancillary source datasets by this material index.
+Monthly pixel arrays, candidate caches, pixel-level degradation reference arrays, the retrospective evaluation mask, and original ancillary datasets. The Table 3 environmental cross-tabulation and the confirmed final cloud-processing execution record are unavailable in this release. These omissions prevent a complete rerun from the deposited files alone. The aggregate-table verification command uses only included files.
+
+Sentinel-2 imagery is accessible through Google Earth Engine. The source grassland map and commercial DEM have separate access conditions; see [input sources](../research_data/metadata/source_access.md). The warning eligibility raster describes warning coverage, not the retrospective evaluation domain.

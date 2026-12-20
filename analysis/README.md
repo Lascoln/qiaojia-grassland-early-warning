@@ -1,16 +1,15 @@
-# Analysis routines
+# Analysis code
 
-| File | Role |
+| File | Function |
 |---|---|
-| partition_features.py | Monthly curve and ecological features, weighting and singleton cleanup |
-| streaming_xmeans.py | X-means fitting routines |
-| reference_rules.py | Conditions for valid historical references and persistent low-NDVI rules |
-| zone_adaptive.py | Development-period zone-specific percentile selection and evaluation |
-| fixed_baseline.py; fixed_baseline_helpers.py | Fixed historical-threshold comparator |
-| terrain_validation.py | Elevation/slope stratified evaluation |
+| partition_features.py | Monthly NDVI and environmental features, weights and isolated-pixel handling |
+| streaming_xmeans.py | Streaming X-means clustering |
+| reference_rules.py | Monthly thresholds, persistence and peak-season degradation references |
+| spatiotemporal_warning.py | Zone-specific percentile selection and target-year warning evaluation |
+| fixed_threshold_comparison.py | Fixed historical-threshold method comparison |
+| fixed_threshold_rules.py | Historical thresholds and comparison predictions |
+| terrain_validation.py | Elevation- and slope-stratified evaluation |
 
-Settings are in `../parameters/`. Routines are retained from the prepared selected-code package. The large monthly inputs and candidate/cache arrays are supplied separately through the paths used by each routine. For the included aggregate tables alone, run `python research_data/code/verify_results.py` from the repository root.
+Settings are in `../parameters/`. Full analysis routines expect monthly arrays in `inputs/cache/` and candidate arrays in `inputs/candidates/`. The grid template is `inputs/candidates/grid_template_2025_10m.tif`. Existing `proxy_YEAR.npy` cache names refer to the satellite-derived degradation reference arrays. Input availability is described in [material scope](../docs/MATERIAL_SCOPE.md).
 
-## Input naming
-
-The georeferencing template is named `inputs/candidates/grid_template_2025_10m.tif`. It provides the analysis grid. Monthly arrays, candidate bit fields and eligibility arrays retain their documented input structure. The comparison methods are identified as `spatiotemporal_comparison` and `fixed_historical_baseline`.
+Run `python research_data/code/verify_results.py` from the repository root to check the included tables without external inputs.

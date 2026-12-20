@@ -3,7 +3,7 @@
 All spatial rasters share EPSG:32648, 10 m pixels, and the grid in grid.json. Pixel area is 0.0001 km2 (0.15 mu). These are projected-grid areas.
 
 * fixed_2021_reporting_zones.tif: uint8; 1-15 fixed zone IDs; 0 unassigned within the study grassland; 255 outside the study domain.
-* warning_2025.tif and fixed_historical_baseline_2025.tif: uint8; 2 warning; 0 eligible but unflagged; 255 insufficient evidence or outside the domain. Use study_grass_domain.tif to distinguish inside from outside. Unflagged does not mean confirmed healthy.
+* warning_2025.tif and fixed_threshold_warning_2025.tif: uint8; 2 warning; 0 eligible but unflagged; 255 insufficient evidence or outside the domain. Use study_grass_domain.tif to distinguish inside from outside. Unflagged does not mean confirmed healthy.
 * restoration_urgency_2025.tif: uint8; 2 low, 3 moderate, 4 high urgency; 0 unflagged; 255 unavailable/outside. Raster codes differ from Table 2 codes; see urgency_code_crosswalk.csv. Patch areas use eight-neighbour connectivity, <50, 50-<100, and >=100 mu.
 * warning_eligibility_2025.tif: 1 eligible, 0 insufficient warning evidence, 255 outside the study grassland. This is NOT the retrospective evaluation mask, which additionally requires valid satellite-derived reference data.
 * study_grass_domain.tif: 1 study grassland; 255 outside. It includes fixed-zone class 0 unassigned pixels.
